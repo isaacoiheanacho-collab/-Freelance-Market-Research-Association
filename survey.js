@@ -15,5 +15,7 @@
  }catch(err){error(err.message||"There was a problem sending your response. Please try again.");button.disabled=false;button.innerHTML='Submit survey <span aria-hidden="true">→</span>'}
  });
  document.getElementById("close-survey").addEventListener("click",()=>{window.close();document.getElementById("share-status").textContent="You can close this browser tab when you are ready."});
- document.getElementById("share-survey").addEventListener("click",async()=>{const s=document.getElementById("share-status");try{await navigator.clipboard.writeText(window.location.href);s.textContent="Survey link copied. You can now share it."}catch{s.textContent=window.location.href}});
+ const surveyUrl=window.location.href.split("#")[0],copyButton=document.getElementById("share-survey"),whatsappButton=document.getElementById("whatsapp-share"),shareMessage="Hey! I just took a quick 3-minute anonymous UK research survey testing a 0%-interest alternative to mortgages (£150k–£250k homes). Thought you might find it interesting—worth sharing your take: "+surveyUrl;
+ whatsappButton.href="https://api.whatsapp.com/send?text="+encodeURIComponent(shareMessage);
+ copyButton.addEventListener("click",async()=>{const s=document.getElementById("share-status"),original="Copy Survey Link";try{await navigator.clipboard.writeText(surveyUrl);copyButton.textContent="Link Copied!";s.textContent="Survey link copied. Thank you for helping us reach more people.";setTimeout(()=>{copyButton.textContent=original},2200)}catch{s.textContent="Clipboard access was unavailable. You can copy this link: "+surveyUrl}});
 })();
